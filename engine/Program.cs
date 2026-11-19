@@ -1,20 +1,20 @@
 ﻿using Packing;
 
-var box = new Dimensions
-{
-    X = 100,
-    Y = 100,
-    Z = 100
-};
+var box = new Dimensions(X: 150, Y: 50, Z: 100);
 
-var items = new List<Dimensions>
+var items = new List<PackingItem>
 {
-    new() { X = 20, Y = 30, Z = 40 },
-    new() { X = 10, Y = 15, Z = 20 },
-    new() { X = 50, Y = 25, Z = 30 }
+    new("item-1", new Dimensions(X: 20, Y: 20, Z: 40)),
+    new("item-2", new Dimensions(X: 10, Y: 15, Z: 20)),
+    new("item-3", new Dimensions(X: 50, Y: 25, Z: 30)),
+    new("item-4", new Dimensions(X: 10, Y: 10, Z: 10))
 };
 
 var algorithm = new BoxAlgorithm(box, items);
 
-Console.WriteLine($"Box Volume: {algorithm.CalculateBoxVolume()}");
-Console.WriteLine($"Items Volume: {algorithm.CalculateItemsVolume()}");
+bool canFit = algorithm.IndividualFitCheck();
+
+Console.WriteLine($"Can Items Fit in Box: {canFit}");
+Console.WriteLine("================================");
+
+algorithm.LogBoxAndItems();
