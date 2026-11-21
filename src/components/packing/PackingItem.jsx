@@ -3,27 +3,39 @@ import Button from "../Button";
 import Input from "../Input";
 
 function PackingItem({ index, length }) {
-  const { x, y, z } = usePackingStore((state) => state.items[index]);
+  const { x, y, z, itemName } = usePackingStore((state) => state.items[index]);
   const removeItem = usePackingStore((state) => state.removeItem);
   const changeItem = usePackingStore((state) => state.changeItem);
 
-  const inputProperties = (dimensionSign, value) => ({
+  const dimensionInputProperties = (dimensionSign, value) => ({
     min: "0",
     type: "number",
     id: `item-${index}-${value}`,
     value: value,
     onChange: (e) => {
-      changeItem({ index, dimension: dimensionSign, value: e.target.value });
+      changeItem({ index, key: dimensionSign, value: e.target.value });
     },
   });
 
   return (
     <li className="packing_items__single">
-      <h3 className="packing_items__single_title">item #{index}</h3>
+      <div className="packing_items__single_name">
+        <h3>Item {index + 1}: </h3>
+        <Input
+          type="text"
+          placeholder="Item's Name"
+          value={itemName}
+          onChange={(e) =>
+            changeItem({ index, key: "itemName", value: e.target.value })
+          }
+        >
+          Item's Name
+        </Input>
+      </div>
       <div className="packing_items__single_inputs">
-        <Input {...inputProperties("x", x)}>Item's width</Input>
-        <Input {...inputProperties("y", y)}>Item's height</Input>
-        <Input {...inputProperties("z", z)}>Item's depth</Input>
+        <Input {...dimensionInputProperties("x", x)}>Item's width</Input>
+        <Input {...dimensionInputProperties("y", y)}>Item's height</Input>
+        <Input {...dimensionInputProperties("z", z)}>Item's depth</Input>
       </div>
       <Button
         classes="packing_items__single_remove_btn"

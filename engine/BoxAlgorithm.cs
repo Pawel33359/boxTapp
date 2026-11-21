@@ -9,11 +9,13 @@ public class BoxAlgorithm
     public BoxAlgorithm(Dimensions box, List<PackingItem> items)
     {
         _box = box;
-        _itemsWithOrientations = SortItems(items)
-            .Select(item => new PackingItemOrientations(
-                item,
-                GetItemOrientations(item.Size)))
-            .ToList();
+        _itemsWithOrientations = SortItems(items).Select(item => new PackingItemOrientations(item,GetItemOrientations(item.Size)
+            .Where(orientation =>
+                orientation.X <= _box.X &&
+                orientation.Y <= _box.Y &&
+                orientation.Z <= _box.Z)
+            .ToList()))
+    .ToList();
     }
 
     private List<PackingItem> SortItems(List<PackingItem> items)
@@ -35,9 +37,13 @@ public class BoxAlgorithm
         .Select(o => new Dimensions(o.Item1, o.Item2, o.Item3))
         .ToList();
     }
+
+
+    // =========================
+    // INITIAL CHECKS
     
     // Checks if all items can fit in the box. Need to check different orientations
-    public bool IndividualFitCheck()
+    private bool IndividualFitCheck()
     {
         foreach (var item in _itemsWithOrientations)
         {
@@ -52,26 +58,55 @@ public class BoxAlgorithm
 
         return true;
     }
+    //volume check to see if the total volume of items is less than or equal to the box volume  
+    private bool VolumeFitCheck()
+    {
+        double boxVolume = CalculateBoxVolume();
+        double itemsVolume = CalculateItemsVolume();
+
+        return itemsVolume <= boxVolume;
+    }
+
+    // Check if all dimensions of the box and items are greater than zero
+    private bool DimensionsValidateCheck()
+    {
+        foreach (var item in _itemsWithOrientations)
+        {
+            if (item.Item.Size.X <= 0 || item.Item.Size.Y <= 0 || item.Item.Size.Z <= 0)
+            {
+                return false;
+            }
+        }
+
+        if (_box.X <= 0 || _box.Y <= 0 || _box.Z <= 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+    public bool InitialCheckAll()
+    {
+        bool initialCheck = DimensionsValidateCheck() && VolumeFitCheck() && IndividualFitCheck();
+        return initialCheck;
+    }
 
 
 
 
     //TEST
-    public double CalculateBoxVolume()
+    private double CalculateBoxVolume()
     {
         return _box.X * _box.Y * _box.Z;
     }
 
-    public double CalculateItemsVolume()
+    private double CalculateItemsVolume()
     {
-        double totalVolume = 0;
-        foreach (var item in _itemsWithOrientations)
-        {
-            totalVolume += item.Item.Size.X * item.Item.Size.Y * item.Item.Size.Z;
-        }
-        return totalVolume;
+        return _itemsWithOrientations.Sum(item =>
+            item.Item.Size.X *
+            item.Item.Size.Y *
+            item.Item.Size.Z);
     }
-
     public void LogBoxAndItems()
     {
         Console.WriteLine($"Box Dimensions: X={_box.X}, Y={_box.Y}, Z={_box.Z}");
