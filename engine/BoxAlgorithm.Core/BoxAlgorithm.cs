@@ -6,6 +6,7 @@ namespace Packing;
 public class BoxAlgorithm
 {
     private int _numberOfTries;
+    private bool _canPack = false;
     private readonly Dimensions _box;
     private readonly List<PackingItemOrientations> _itemsWithOrientations;
     // private readonly List<PackingPlacement> _placements;
@@ -242,14 +243,14 @@ public class BoxAlgorithm
 
    
 
-    public void RunPack()
+    public bool RunPack()
     {
         bool canFit = InitialCheckAll();
 
         if(!canFit)
         {
             Console.WriteLine("Items cannot fit in the box based on initial checks.");
-            return;
+            return false;
         }
 
         Console.WriteLine($"Initial checks passed. Starting packing process...");
@@ -267,9 +268,11 @@ public class BoxAlgorithm
         if (!packed)
         {
             Console.WriteLine("Failed to pack all items.");
+            return false;
         }
         else
         {
+            _canPack = true;
             Console.WriteLine("Successfully packed all items.");
             Console.WriteLine("Packing Path Steps:");
             foreach (var step in _packingPath)
@@ -283,36 +286,19 @@ public class BoxAlgorithm
                 Console.WriteLine($"Removed Corner: ({step.RemovedCorner.X}, {step.RemovedCorner.Y}, {step.RemovedCorner.Z})");
                 Console.WriteLine("--------------------------------");
             }
+            return true;
         }
     }
 
 
-    //TEST
-    public void LogBoxAndItems()
+
+    public List<PackingPlacement> GetPackingPlacements()
     {
-        Console.WriteLine($"Box Dimensions: W={_box.W}, H={_box.H}, D={_box.D}");
-        Console.WriteLine("================================");
-        Console.WriteLine("Items Dimensions:");
-        foreach (var item in _itemsWithOrientations)
+        if (!_canPack)
         {
-            Console.WriteLine(
-                $"Item {item.Item.Id}: W={item.Item.Size.W}, H={item.Item.Size.H}, D={item.Item.Size.D}");
+            throw new InvalidOperationException("Packing has not been successfully completed. Cannot retrieve placements.");
         }
 
-        Console.WriteLine("================================");
-        Console.WriteLine("Items Orientations:");
-        Console.WriteLine("--------------------------------");
-        for (var i = 0; i < _itemsWithOrientations.Count; i++)
-        {
-            var item = _itemsWithOrientations[i];
-            Console.WriteLine($"Item {item.Item.Id} Orientations:");
-            foreach (var orientation in item.Orientations)
-            {
-                Console.WriteLine($"W={orientation.W}, H={orientation.H}, D={orientation.D}");
-            }
-
-            if (i < _itemsWithOrientations.Count - 1)
-                Console.WriteLine("....................................");
-        }
+        return _packingPath.Select(step => step.PackedItem).ToList();
     }
 }

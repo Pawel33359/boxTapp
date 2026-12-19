@@ -26,6 +26,8 @@ dist-ssr
 # .NET build artifacts
 engine/bin/
 engine/obj/
+engine/**/bin/
+engine/**/obj/
 engine/other/
 
 # .NET IDE files

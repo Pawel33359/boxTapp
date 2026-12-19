@@ -23,30 +23,21 @@ var items = new List<PackingItem>
     new("item-17", new Dimensions(W: 4, H: 7, D: 2)),
     new("item-18", new Dimensions(W: 8, H: 2, D: 4)),
     new("item-19", new Dimensions(W: 8, H: 6, D: 4)),
-    new("item-20", new Dimensions(W: 8, H: 6, D: 4)),
 };
 
 var algorithm = new BoxAlgorithm(box, items);
 
-// bool canFit = algorithm.InitialCheckAll();
-
-// Console.WriteLine($"Can Items Fit in Box: {canFit}");
-// Console.WriteLine("================================");
-
-// algorithm.LogBoxAndItems();
-
-
-// var availableCorners = algorithm.GetCorners();
-
-// Console.WriteLine(availableCorners.Count);
-
-// foreach(var corner in availableCorners)
-// {
-//     Console.WriteLine("================================");
-//     Console.WriteLine($"x: {corner.X}");
-//     Console.WriteLine($"y: {corner.Y}");
-//     Console.WriteLine($"z: {corner.Z}");
-//     Console.WriteLine("================================");
-    
-// }
-algorithm.RunPack();
+bool packed = algorithm.RunPack();
+if (packed)
+{
+    Console.WriteLine("Items packed successfully!");
+    List<PackingPlacement> placements = algorithm.GetPackingPlacements();
+    foreach (var placement in placements)
+    {
+        Console.WriteLine($"Packed Item: {placement.ItemId} at Position: ({placement.PositionStart.X}, {placement.PositionStart.Y}, {placement.PositionStart.Z}) with Size: ({placement.Size.W}, {placement.Size.H}, {placement.Size.D})");
+    }
+}
+else
+{
+    Console.WriteLine("Failed to pack items.");
+}
