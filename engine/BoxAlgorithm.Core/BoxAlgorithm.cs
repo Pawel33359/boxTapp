@@ -301,4 +301,14 @@ public class BoxAlgorithm
 
         return _packingPath.Select(step => step.PackedItem).ToList();
     }
+
+    public IReadOnlyList<PackingPathStep> GetPackingPath()
+    {
+        if (!_canPack)
+        {
+            throw new InvalidOperationException("Packing has not been successfully completed. Cannot retrieve the packing path.");
+        }
+
+        return _packingPath.AsReadOnly();
+    }
 }

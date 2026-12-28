@@ -5,6 +5,16 @@ const DEFAULT_DIMENSIONS = { x: 0, y: 0, z: 0 };
 export const usePackingStore = create((set) => ({
   box: { ...DEFAULT_DIMENSIONS },
   items: [{ ...DEFAULT_DIMENSIONS, itemName: "Item 1" }],
+  packingResult: null,
+  packingError: null,
+  isPacking: false,
+
+  setPackingStarted: () =>
+    set({ isPacking: true, packingResult: null, packingError: null }),
+  setPackingResult: (packingResult) =>
+    set({ isPacking: false, packingResult, packingError: null }),
+  setPackingError: (packingError) =>
+    set({ isPacking: false, packingResult: null, packingError }),
 
   changeBox: ({ dimension, value }) =>
     set((state) => ({

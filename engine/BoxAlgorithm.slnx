@@ -2,4 +2,5 @@
   <Project Path="BoxAlgorithm.Console/BoxAlgorithm.Console.csproj" />
   <Project Path="BoxAlgorithm.Core/BoxAlgorithm.Core.csproj" />
   <Project Path="BoxAlgorithm.Tests/BoxAlgorithm.Tests.csproj" />
+  <Project Path="BoxAlgorithm.Wasm/BoxAlgorithm.Wasm.csproj" />
 </Solution>

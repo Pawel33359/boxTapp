@@ -23,6 +23,30 @@ public class BoxAlgorithmTests
     }
 
     [Fact]
+    public void GetPackingPath_ReturnsEachPlacementAndCornerTransitionInOrder()
+    {
+        var algorithm = new Packing.BoxAlgorithm(
+            new Dimensions(2, 1, 1),
+            new List<PackingItem>
+            {
+                new("item-1", new Dimensions(1, 1, 1)),
+                new("item-2", new Dimensions(1, 1, 1))
+            });
+
+        Assert.True(algorithm.RunPack());
+
+        var path = algorithm.GetPackingPath();
+
+        Assert.Equal(2, path.Count);
+        Assert.Equal("item-1", path[0].PackedItem.ItemId);
+        Assert.Equal(new Position(0, 0, 0), path[0].RemovedCorner);
+        Assert.Equal(3, path[0].AddedCorners.Count);
+        Assert.Equal("item-2", path[1].PackedItem.ItemId);
+        Assert.Equal(new Position(1, 0, 0), path[1].PackedItem.PositionStart);
+        Assert.Equal(3, path[1].AddedCorners.Count);
+    }
+
+    [Fact]
     public void RunPack_ReturnsFalseWhenTotalItemVolumeExceedsBox()
     {
         var box = new Dimensions(3, 2, 2);
