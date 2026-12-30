@@ -14,32 +14,78 @@ function PackingButtons() {
     setPackingStarted();
 
     try {
-      const result = await pack({
-        box: { x: Number(box.x), y: Number(box.y), z: Number(box.z) },
+      const snapshot = {
+        box: {
+          width: Number(box.width),
+          height: Number(box.height),
+          depth: Number(box.depth),
+        },
         items: items.map((item, index) => ({
-          x: Number(item.x),
-          y: Number(item.y),
-          z: Number(item.z),
+          ...item,
+          width: Number(item.width),
+          height: Number(item.height),
+          depth: Number(item.depth),
           id: index.toString(),
         })),
-      });
+      };
+      const engineInput = {
+        box: {
+          x: snapshot.box.width,
+          y: snapshot.box.height,
+          z: snapshot.box.depth,
+        },
+        items: snapshot.items.map(({ width, height, depth, id }) => ({
+          id,
+          x: width,
+          y: height,
+          z: depth,
+        })),
+      };
+
+      console.log(snapshot, engineInput);
+
+      const result = await pack(engineInput);
 
       if (!result.success) {
         setPackingError("No packing solution found");
         return;
       }
 
+      result.packedItems = result.packedItems.map((packedItem) => {
+        const originalItem = snapshot.items.find(
+          (item) => item.id === packedItem.itemId
+        );
+        const itemMetadata = Object.fromEntries(
+          Object.entries(originalItem).filter(
+            ([key]) => !["depth", "height", "width", "id"].includes(key)
+          )
+        );
+
+        return {
+          ...packedItem,
+          ...itemMetadata,
+        };
+      });
+
+      console.log(result);
       setPackingResult(result);
     } catch (error) {
+      console.error(error);
       setPackingError(error instanceof Error ? error.message : String(error));
     }
   };
 
   return (
     <div>
-      <Button onClick={startPacking} disabled={isPacking}>
+      <Button
+        data-btn-type="success"
+        onClick={startPacking}
+        disabled={isPacking}
+      >
         {isPacking ? "Packing..." : "Start Packing"}
       </Button>
+      <Button disabled={true}>Export Results</Button>
+      <Button disabled={true}>Import Results</Button>
     </div>
   );
 }

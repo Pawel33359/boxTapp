@@ -1,7 +1,7 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PackingControls from "./components/packing/PackingControls";
-import PackingPreview from "./components/packing/PackingPreview";
+import Preview from "./components/preview/Preview";
 
 function App() {
   return (
@@ -9,7 +9,7 @@ function App() {
       <Header />
       <main>
         <PackingControls />
-        <PackingPreview />
+        <Preview />
       </main>
       <Footer />
     </div>

@@ -2,6 +2,7 @@ let packPromise;
 
 self.addEventListener("message", async ({ data }) => {
   const { id, input } = data;
+  console.log("Worker received packing request:", input, id);
 
   try {
     if (!packPromise) {

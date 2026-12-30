@@ -1,10 +1,17 @@
 import { create } from "zustand";
 
-const DEFAULT_DIMENSIONS = { x: 0, y: 0, z: 0 };
+const DEFAULT_DIMENSIONS = { width: 1, height: 1, depth: 1 };
+const DEFAULT_ITEM_COLOR = "#ff0000";
 
 export const usePackingStore = create((set) => ({
   box: { ...DEFAULT_DIMENSIONS },
-  items: [{ ...DEFAULT_DIMENSIONS, itemName: "Item 1" }],
+  items: [
+    {
+      ...DEFAULT_DIMENSIONS,
+      itemName: "Item 1",
+      itemColor: DEFAULT_ITEM_COLOR,
+    },
+  ],
   packingResult: null,
   packingError: null,
   isPacking: false,
@@ -40,7 +47,11 @@ export const usePackingStore = create((set) => ({
     set((state) => ({
       items: [
         ...state.items,
-        { ...DEFAULT_DIMENSIONS, itemName: `Item ${state.items.length + 1}` },
+        {
+          ...DEFAULT_DIMENSIONS,
+          itemName: `Item ${state.items.length + 1}`,
+          itemColor: DEFAULT_ITEM_COLOR,
+        },
       ],
     })),
 

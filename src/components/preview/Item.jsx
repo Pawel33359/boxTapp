@@ -1,15 +1,8 @@
 import { Edges } from "@react-three/drei";
 
-function Item({ dimensions, position, id }) {
+function Item({ dimensions, position, color, name }) {
   const { w, h, d } = dimensions;
-  const color = "red";
-
-  console.log(
-    `Rendering item ${id} at position`,
-    position,
-    "with dimensions",
-    dimensions
-  );
+  console.log(name);
 
   return (
     <mesh position={position}>

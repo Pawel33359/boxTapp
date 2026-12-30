@@ -5,7 +5,6 @@ import { usePackingStore } from "../../stores/packingStore";
 
 function Result() {
   const packingResult = usePackingStore((state) => state.packingResult);
-  console.log("Packing result:", packingResult);
 
   const boxDimensions = packingResult.boxDimensions;
   const items = packingResult.packedItems.map((packedItem) => ({
@@ -19,7 +18,7 @@ function Result() {
       packedItem.positionStart.y + packedItem.size.h / 2 - boxDimensions.h / 2,
       packedItem.positionStart.z + packedItem.size.d / 2 - boxDimensions.d / 2,
     ],
-    id: packedItem.itemId,
+    ...packedItem,
   }));
 
   return (
@@ -30,7 +29,8 @@ function Result() {
           key={index}
           dimensions={item.dimensions}
           position={item.position}
-          id={item.id}
+          color={item.itemColor}
+          name={item.itemName}
         />
       ))}
 

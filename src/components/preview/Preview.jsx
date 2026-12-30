@@ -1,10 +1,12 @@
 import { usePackingStore } from "../../stores/packingStore";
-import Scene from "../preview/Scene";
+import Scene from "./Scene";
 
-function PackingPreview() {
+function Preview() {
   const isPacking = usePackingStore((state) => state.isPacking);
   const packingError = usePackingStore((state) => state.packingError);
   const packingResult = usePackingStore((state) => state.packingResult);
+
+  console.log("Preview render", { isPacking, packingError, packingResult });
 
   return (
     <section aria-live="polite">
@@ -25,11 +27,9 @@ function PackingPreview() {
             <ol>
               {packingResult.packedItems.map((item) => (
                 <li key={item.itemId}>
-                  {item.itemId} at ({item.positionStart.x}
-                  , {item.positionStart.y},{" "}
-                  {item.positionStart.z}) - size (
-                  {item.size.w}, {item.size.h},{" "}
-                  {item.size.d})
+                  {item.itemId} at ({item.positionStart.x},{" "}
+                  {item.positionStart.y}, {item.positionStart.z}) - size (
+                  {item.size.w}, {item.size.h}, {item.size.d})
                 </li>
               ))}
             </ol>
@@ -43,4 +43,4 @@ function PackingPreview() {
   );
 }
 
-export default PackingPreview;
+export default Preview;
